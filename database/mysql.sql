@@ -1,0 +1,27 @@
+CREATE DATABASE IF NOT EXISTS parcial_api_rest
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE parcial_api_rest;
+
+CREATE TABLE IF NOT EXISTS roles (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(30) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS status (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(30) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  correo VARCHAR(254) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  rol_id INT UNSIGNED NOT NULL,
+  status_id INT UNSIGNED NOT NULL,
+  FOREIGN KEY (rol_id) REFERENCES roles(id),
+  FOREIGN KEY (status_id) REFERENCES status(id)
+) ENGINE=InnoDB;
+
+INSERT IGNORE INTO roles (nombre) VALUES ('admin'), ('usuario');
+INSERT IGNORE INTO status (nombre) VALUES ('activo'), ('inactivo');
