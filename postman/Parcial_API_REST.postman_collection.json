@@ -92,6 +92,47 @@
               }
             }
           ]
+        },
+        {
+          "name": "02 Login con usuario inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"usuario-inexistente@example.invalid\",\n  \"password\": \"ClaveFicticia2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Las credenciales rechazadas no generan un JWT', () => {",
+                  "  const respuesta = pm.response.json();",
+                  "  pm.expect(respuesta.mensaje).to.equal('Credenciales incorrectas');",
+                  "  pm.expect(respuesta).to.not.have.property('token');",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
