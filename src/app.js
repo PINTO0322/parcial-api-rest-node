@@ -1,4 +1,5 @@
 const express = require('express');
+const authRoutes = require('./routes/auth.routes');
 
 const app = express();
 
@@ -8,7 +9,7 @@ app.get('/api/health', (req, res) => {
   res.json({ mensaje: 'API en funcionamiento' });
 });
 
-// Las rutas de la API se conectan aquí.
+app.use('/api/auth', authRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ mensaje: 'Ruta no encontrada' });
