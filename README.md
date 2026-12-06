@@ -61,6 +61,15 @@ El login recibe `correo` y `password`. Crear o actualizar un producto requiere `
 4. Envía un nuevo **Login**, abre **03 Casos de autenticación** y espera 65 segundos desde el login. Envía **03 Listar con token vencido después de 65 segundos**. Debe responder `401` con `{"mensaje":"Token expirado"}`.
 5. En esa misma carpeta, las solicitudes **01 Listar sin token** y **02 Listar con token inválido** comprueban sus respectivos `401`. Borra los valores locales de contraseña y token antes de compartir una exportación o una captura que los muestre.
 
+### Resultados para la entrega
+
+| Prueba en Postman | Evidencia esperada |
+|---|---|
+| Login correcto | `200`, `expiresIn: 60` y un JWT |
+| Login con usuario inexistente | `401`, mensaje `Credenciales incorrectas` |
+| Carpeta **02 Productos** con JWT vigente | `201, 200, 200, 200, 204, 404` en ese orden |
+| Consulta con el mismo JWT después de 65 segundos | `401`, mensaje `Token expirado` |
+
 ## Sustentación
 
 1. Muestra los commits con `git log --oneline --reverse`. Explica cómo `server.js` inicia la API y `src/app.js` conecta las rutas con Express.
