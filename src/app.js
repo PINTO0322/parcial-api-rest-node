@@ -1,0 +1,31 @@
+const express = require('express');
+
+const app = express();
+
+app.use(express.json({ limit: '16kb' }));
+
+app.get('/api/health', (req, res) => {
+  res.json({ mensaje: 'API en funcionamiento' });
+});
+
+// Las rutas de la API se conectan aquí.
+
+app.use((req, res) => {
+  res.status(404).json({ mensaje: 'Ruta no encontrada' });
+});
+
+app.use((error, req, res, next) => {
+  if (res.headersSent) return next(error);
+
+  if (error.type === 'entity.parse.failed') {
+    return res.status(400).json({ mensaje: 'El cuerpo debe ser JSON válido' });
+  }
+  if (error.type === 'entity.too.large') {
+    return res.status(413).json({ mensaje: 'El cuerpo supera el tamaño permitido' });
+  }
+
+  console.error(error);
+  res.status(500).json({ mensaje: 'Error interno del servidor' });
+});
+
+module.exports = app;
